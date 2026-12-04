@@ -261,6 +261,31 @@ footer .scene{display:block;width:100%;max-width:560px;margin:6px auto 0;height:
 .trivia button.opt.right{background:rgba(43,138,90,.55);border-color:#9fe0bb}
 .trivia button.opt.wrong{animation:shake .4s ease;border-color:#ffb3bb}
 .trivia .reward{margin-top:12px;font-family:var(--serif);font-size:1.2rem;color:var(--gold-soft)}
+.quiz{position:relative;padding:22px 18px 20px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(8,26,17,.65));box-shadow:0 14px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(217,183,107,.35)}
+.quiz .qtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.quiz .qcount{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.quiz .dots{display:flex;gap:7px}
+.quiz .dots i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.5);transition:all .3s}
+.quiz .dots i.now{background:#fff;box-shadow:0 0 8px #fff}
+.quiz .dots i.ok{background:#3fdc7f;border-color:#3fdc7f}
+.quiz .dots i.bad{background:#ff3b4a;border-color:#ff3b4a}
+.quiz .qq{font-family:var(--serif);font-size:1.5rem;line-height:1.2;color:#fff;margin-bottom:14px;animation:fadeUp .45s ease}
+.quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;animation:fadeUp .55s ease}
+.quiz .opt{display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:13px;border:1px solid rgba(255,255,255,.3);background:rgba(8,26,17,.55);color:#fff;font-family:var(--sans);font-size:.88rem;text-align:left;cursor:pointer;transition:transform .15s,background .25s,border-color .25s}
+.quiz .opt:active{transform:scale(.97)}
+.quiz .opt b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(217,183,107,.2);color:var(--gold-soft);font-size:.72rem}
+.quiz .opt.ok{background:rgba(43,138,90,.7);border-color:#9fe0bb}
+.quiz .opt.ok b{background:#3fdc7f;color:#0b2a1b}
+.quiz .opt.bad{background:rgba(196,30,58,.6);border-color:#ffb3bb;animation:shake .4s ease}
+.quiz .opt.bad b{background:#ff3b4a;color:#fff}
+.quiz.locked .opt{pointer-events:none}
+.quiz .result{text-align:center;animation:fadeUp .6s ease}
+.quiz .score{font-family:var(--serif);font-size:3.2rem;line-height:1;color:#fff}
+.quiz .score small{font-size:1.3rem;color:var(--gold-soft)}
+.quiz .rmsg{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--gold-soft);margin:8px 0 16px}
+.quiz .recap{display:flex;flex-direction:column;gap:6px;margin:0 0 18px;font-size:.82rem;color:#cfe8d8}
+.quiz .recap span b{color:#fff;font-weight:600}
+.quiz .result .coupon{text-align:left}
 .hintbox{padding:18px;border-radius:14px;background:rgba(217,183,107,.12);border:1px solid rgba(217,183,107,.5);text-align:center;font-family:var(--serif);font-size:1.2rem;color:var(--gold-soft)}
 .soon{text-align:center;padding:30px 10px;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:#cfe8d8}
 .draft-note{font-size:.72rem;letter-spacing:.06em;color:#ffe2a8;text-align:center;border:1px dashed #ffe2a8;border-radius:10px;padding:8px 10px;margin-bottom:6px}
@@ -860,11 +885,8 @@ function buildContent(d, data){
       case "letter": { const sg = b.sign !== undefined ? b.sign : FIRMA; h += `<div class="letter">${b.text.replaceAll("{RHEART}", RHEART).replaceAll("{WHEART}", WHEART)}${sg ? `<div class="sign">${sg}</div>` : ""}</div>`; break; }
       case "photo": h += `<div class="polaroid">${b.src ? `<img src="${b.src}" alt="">` : `<div class="ph">📷 Tu foto aquí</div>`}${b.caption ? `<div class="cap2">${b.caption}</div>` : ""}</div>`; break;
       case "song": h += `<div class="song">${b.kicker ? `<div class="skicker">♪ ${b.kicker}</div>` : ""}${b.spotify ? `<iframe src="https://open.spotify.com/embed/track/${b.spotify}?theme=0" height="${b.big ? 352 : 152}" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>` : b.youtube ? `<iframe src="https://www.youtube.com/embed/${b.youtube}" height="220" allowfullscreen loading="lazy"></iframe>` : `<div class="ph">🎵 Aquí va la canción que elijas (Spotify o YouTube)</div>`}${b.note ? `<div class="note">${b.note}</div>` : ""}</div>`; break;
-      case "coupon": {
-        const r = redeemed[b.id];
-        h += `<div class="coupon ${r ? "redeemed" : ""}" data-id="${b.id}"><div class="left"><div class="kicker">${b.kicker || "Cupón"}</div><div class="ctitle">${b.title}</div><div class="cdetail">${b.detail || ""}</div></div><div class="right">${r ? `Canjeado<br>${r}` : `<button class="btn">Canjear</button>`}</div></div>`;
-        break;
-      }
+      case "coupon": h += couponHTML(b); break;
+      case "quiz": h += `<div class="quiz" data-id="${b.id}" data-q="${encodeURIComponent(JSON.stringify(b))}"></div>`; break;
       case "voice": h += `<div class="media">${b.label ? `<div class="label2">${b.label}</div>` : ""}${b.src ? `<audio controls src="${b.src}"></audio>` : `<div class="ph">🎙️ Aquí irá tu nota de voz</div>`}</div>`; break;
       case "video": h += `<div class="media">${b.label ? `<div class="label2">${b.label}</div>` : ""}${b.src ? `<video controls playsinline src="${b.src}"></video>` : `<div class="ph">🎬 Aquí irá tu video</div>`}</div>`; break;
       case "trivia": h += `<div class="trivia" data-answer="${b.answer}" data-reward="${encodeURIComponent(b.reward || "")}"><div class="q">${b.question}</div>${b.options.map((o,i) => `<button class="opt" data-i="${i}">${o}</button>`).join("")}<div class="reward"></div></div>`; break;
@@ -875,7 +897,11 @@ function buildContent(d, data){
   }
   return h;
 }
-function wireContent(root){
+function couponHTML(b){
+  const r = store.get("adv_coupons", {})[b.id];
+  return `<div class="coupon ${r ? "redeemed" : ""}" data-id="${b.id}"><div class="left"><div class="kicker">${b.kicker || "Cupón"}</div><div class="ctitle">${b.title}</div><div class="cdetail">${b.detail || ""}</div></div><div class="right">${r ? `Canjeado<br>${r}` : `<button class="btn">Canjear</button>`}</div></div>`;
+}
+function wireCoupons(root){
   root.querySelectorAll(".coupon:not(.redeemed) button").forEach(btn => btn.addEventListener("click", () => {
     const cp = btn.closest(".coupon"), id = cp.dataset.id;
     if (!confirm("¿Quieres canjear este cupón ahora?")) return;
@@ -883,6 +909,37 @@ function wireContent(root){
     all[id] = dt; store.set("adv_coupons", all);
     cp.classList.add("redeemed"); cp.querySelector(".right").innerHTML = `Canjeado<br>${dt}`; burst(cp, 20); Music.chime();
   }));
+}
+/* Quiz de varias preguntas: una sola oportunidad por pregunta; el resultado queda guardado */
+function runQuiz(el){
+  const Q = JSON.parse(decodeURIComponent(el.dataset.q)), n = Q.questions.length, L = "ABCD";
+  const saved = store.get("adv_quiz", {});
+  let picks = saved[Q.id] || [];
+  const dots = () => `<div class="dots">${Q.questions.map((q, i) => `<i class="${i < picks.length ? (picks[i] === q.answer ? "ok" : "bad") : i === picks.length ? "now" : ""}"></i>`).join("")}</div>`;
+  const result = () => {
+    const ok = picks.filter((p, i) => p === Q.questions[i].answer).length, win = ok === n, prize = win ? Q.win : Q.lose;
+    el.innerHTML = `<div class="qtop"><span class="qcount">Resultado</span>${dots()}</div><div class="result"><div class="score">${ok}<small> / ${n}</small></div><div class="rmsg">${win ? Q.winText : Q.loseText}</div><div class="recap">${Q.questions.map(q => `<span>${q.short}: <b>${q.options[q.answer]}</b></span>`).join("")}</div>${couponHTML(prize)}</div>`;
+    wireCoupons(el); return win;
+  };
+  const ask = () => {
+    if (picks.length >= n) return result();
+    const i = picks.length, q = Q.questions[i];
+    el.classList.remove("locked");
+    el.innerHTML = `<div class="qtop"><span class="qcount">Pregunta ${i + 1} de ${n}</span>${dots()}</div><div class="qq">${q.q}</div><div class="opts">${q.options.map((o, k) => `<button class="opt" data-k="${k}"><b>${L[k]}</b>${o}</button>`).join("")}</div>`;
+    el.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
+      const k = +o.dataset.k; el.classList.add("locked");
+      picks = [...picks, k]; const all = store.get("adv_quiz", {}); all[Q.id] = picks; store.set("adv_quiz", all);
+      el.querySelector(`.opt[data-k="${q.answer}"]`).classList.add("ok");
+      if (k === q.answer){ burst(o, 14); Music.chime(); } else o.classList.add("bad");
+      el.querySelector(".dots").outerHTML = dots();
+      setTimeout(() => { if (ask() === true) burst(el, 40); }, 1300);
+    }));
+  };
+  ask();
+}
+function wireContent(root){
+  wireCoupons(root);
+  root.querySelectorAll(".quiz").forEach(runQuiz);
   root.querySelectorAll(".trivia").forEach(t => t.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
     if (o.dataset.i === t.dataset.answer){ o.classList.add("right"); t.querySelector(".reward").innerHTML = decodeURIComponent(t.dataset.reward); burst(t, 20); Music.chime(); }
     else { o.classList.remove("wrong"); void o.offsetWidth; o.classList.add("wrong"); }
