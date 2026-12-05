@@ -301,6 +301,28 @@ footer .scene{display:block;width:100%;max-width:560px;margin:6px auto 0;height:
 .collage .mini:nth-child(2){transform:rotate(4deg) translateY(22px);z-index:2}
 .collage .mini:nth-child(3){transform:rotate(-3deg) translateY(6px);margin-left:-4%}
 .collage .ccap{margin-top:40px;text-align:center;font-family:var(--hand);font-size:1.4rem;color:var(--gold-soft)}
+/* adivinanza */
+.riddle{position:relative;padding:34px 22px 26px;border-radius:16px;text-align:center;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 0%,#24476b 0%,#152c46 55%,#0e1f33 100%);
+  box-shadow:0 14px 30px rgba(0,0,0,.4), inset 0 0 0 1px rgba(217,183,107,.55), inset 0 0 0 6px rgba(14,31,51,.7), inset 0 0 0 7px rgba(217,183,107,.3)}
+.riddle .flagbar{position:absolute;top:0;right:22px;display:flex;flex-direction:column;width:26px}
+.riddle .flagbar i{height:7px}
+.riddle .flagbar i:nth-child(1){background:#c42433}.riddle .flagbar i:nth-child(2){background:#fff}.riddle .flagbar i:nth-child(3){background:#1c3f8f;height:12px;clip-path:polygon(0 0,100% 0,100% 100%,50% 60%,0 100%)}
+.riddle .rkick{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.riddle .rq{font-family:var(--serif);font-size:3.2rem;line-height:.9;color:var(--gold-soft);margin:6px 0 10px}
+.riddle .rtext{font-family:var(--serif);font-style:italic;font-size:1.32rem;line-height:1.5;color:#eef3fa}
+.riddle .rtext span{display:block}
+.riddle .rtext span.gap{height:.7em}
+.riddle .rfoot{margin-top:16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#a9bfd8}
+/* raspa y descubre */
+.scratch .shint{text-align:center;font-family:var(--hand);font-size:1.4rem;color:var(--gold-soft);margin-bottom:10px}
+.scratch .sbox{position:relative;border-radius:14px;overflow:hidden;min-height:150px;box-shadow:0 12px 26px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.4)}
+.scratch .sreveal{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;padding:22px 20px;text-align:center;
+  background:linear-gradient(135deg,#fffaf0,#f3e3b3)}
+.scratch .sreveal .stxt{font-family:var(--script);font-size:2.1rem;line-height:1.15;color:#152c46}
+.scratch .sreveal .ssub{margin-top:8px;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red2)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+.scratch.done canvas{opacity:0;pointer-events:none}
 /* tema vinotinto: panel y regalo */
 .panel.theme-wine{background:linear-gradient(175deg,#7a1f3d,#4e1026 55%,#3a0b1c);
   box-shadow:0 30px 90px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 0 0 7px rgba(58,11,28,.6), inset 0 0 0 8px rgba(217,183,107,.5)}
@@ -911,6 +933,8 @@ function buildContent(d, data){
       case "song": h += `<div class="song">${b.kicker ? `<div class="skicker">♪ ${b.kicker}</div>` : ""}${b.spotify ? `<iframe src="https://open.spotify.com/embed/track/${b.spotify}?theme=0" height="${b.big ? 352 : 152}" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>` : b.youtube ? `<iframe src="https://www.youtube.com/embed/${b.youtube}" height="220" allowfullscreen loading="lazy"></iframe>` : `<div class="ph">🎵 Aquí va la canción que elijas (Spotify o YouTube)</div>`}${b.note ? `<div class="note">${b.note}</div>` : ""}</div>`; break;
       case "coupon": h += couponHTML(b); break;
       case "collage": h += `<div class="collage"><div class="polaroid main"><span class="sticker">${WHEART}</span><img src="${b.src}" alt="">${b.caption ? `<div class="cap2">${b.caption}</div>` : ""}</div><div class="minis">${(b.srcs || []).map(s => `<div class="mini"><img src="${s}" alt=""></div>`).join("")}</div>${b.note ? `<div class="ccap">${b.note}</div>` : ""}</div>`; break;
+      case "riddle": h += `<div class="riddle"><div class="flagbar"><i></i><i></i><i></i></div><div class="rkick">${b.kicker || "Adivinanza"}</div><div class="rq">?</div><div class="rtext">${b.lines.map(l => l ? `<span>${l}</span>` : `<span class="gap"></span>`).join("")}</div>${b.foot ? `<div class="rfoot">${b.foot}</div>` : ""}</div>`; break;
+      case "scratch": { const done = store.get("adv_scratch", {})[b.id]; h += `<div class="scratch ${done ? "done" : ""}" data-id="${b.id}">${b.hint ? `<div class="shint">${b.hint}</div>` : ""}<div class="sbox"><div class="sreveal"><div class="stxt">${b.text}</div>${b.sub ? `<div class="ssub">${b.sub}</div>` : ""}</div>${done ? "" : `<canvas></canvas>`}</div></div>`; break; }
       case "quiz": h += `<div class="quiz" data-id="${b.id}" data-q="${encodeURIComponent(JSON.stringify(b))}"></div>`; break;
       case "voice": h += `<div class="media">${b.label ? `<div class="label2">${b.label}</div>` : ""}${b.src ? `<audio controls src="${b.src}"></audio>` : `<div class="ph">🎙️ Aquí irá tu nota de voz</div>`}</div>`; break;
       case "video": h += `<div class="media">${b.label ? `<div class="label2">${b.label}</div>` : ""}${b.src ? `<video controls playsinline src="${b.src}"></video>` : `<div class="ph">🎬 Aquí irá tu video</div>`}</div>`; break;
@@ -962,8 +986,46 @@ function runQuiz(el){
   };
   ask();
 }
+/* Raspa y descubre: capa plateada en canvas que se borra con el dedo */
+function runScratch(el){
+  const cv = el.querySelector("canvas"); if (!cv) return;
+  const ctx = cv.getContext("2d"); let ready = false, drawing = false, last = null, moves = 0;
+  const paint = () => {
+    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    const dpr = devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.scale(dpr, dpr);
+    const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, "#c9ccd1"); g.addColorStop(.45, "#f4f5f7"); g.addColorStop(.55, "#b9bdc4"); g.addColorStop(1, "#e3e5e9");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
+    ctx.fillStyle = "rgba(255,255,255,.55)";
+    for (let i = 0; i < 40; i++){ ctx.beginPath(); ctx.arc(Math.random() * r.width, Math.random() * r.height, Math.random() * 1.6 + .4, 0, 6.3); ctx.fill(); }
+    ctx.fillStyle = "#5d6470"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "600 13px Montserrat, sans-serif"; ctx.fillText("✦  RASPA AQUÍ  ✦", r.width / 2, r.height / 2 - 10);
+    ctx.font = "italic 15px 'Cormorant Garamond', serif"; ctx.fillText("con tu dedito", r.width / 2, r.height / 2 + 14);
+    ctx.globalCompositeOperation = "destination-out"; ctx.lineCap = ctx.lineJoin = "round"; ctx.lineWidth = 34; ready = true;
+  };
+  new ResizeObserver(() => { if (!ready) paint(); }).observe(cv);
+  const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const check = () => {
+    const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let clear = 0, n = 0;
+    for (let i = 3; i < d.length; i += 64){ n++; if (d[i] === 0) clear++; }
+    if (clear / n > .5){
+      el.classList.add("done"); burst(el, 34); Music.chime();
+      const all = store.get("adv_scratch", {}); all[el.dataset.id] = true; store.set("adv_scratch", all);
+      setTimeout(() => cv.remove(), 900);
+    }
+  };
+  cv.addEventListener("pointerdown", e => { if (!ready) paint(); drawing = true; last = pt(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last.x, last.y, 17, 0, 6.3); ctx.fill(); });
+  cv.addEventListener("pointermove", e => {
+    if (!drawing) return; const p = pt(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+    if (++moves % 12 === 0) check();
+  });
+  const up = () => { if (drawing){ drawing = false; check(); } };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+}
 function wireContent(root){
   wireCoupons(root);
+  root.querySelectorAll(".scratch").forEach(runScratch);
   root.querySelectorAll(".quiz").forEach(runQuiz);
   root.querySelectorAll(".trivia").forEach(t => t.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
     if (o.dataset.i === t.dataset.answer){ o.classList.add("right"); t.querySelector(".reward").innerHTML = decodeURIComponent(t.dataset.reward); burst(t, 20); Music.chime(); }
