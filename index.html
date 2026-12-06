@@ -585,6 +585,7 @@ const RHEART = `<svg class="rheart" viewBox="0 0 24 22" aria-label="corazón roj
    PIEZAS GRÁFICAS
    ========================================================= */
 const WHEART = `<svg class="wheart" viewBox="0 0 24 22" aria-label="corazón blanco"><path d="M12 21 C3 14.5 0 9.5 2.2 5.2 C4 1.8 8.6 1.2 12 5 C15.4 1.2 20 1.8 21.8 5.2 C24 9.5 21 14.5 12 21Z" fill="#fff"/></svg>`;
+const VHEART = `<svg class="vheart" viewBox="0 0 24 22" aria-label="corazón vinotinto" style="display:inline-block;width:.85em;height:.85em;vertical-align:-.08em;margin:0 .06em"><path d="M12 21 C3 14.5 0 9.5 2.2 5.2 C4 1.8 8.6 1.2 12 5 C15.4 1.2 20 1.8 21.8 5.2 C24 9.5 21 14.5 12 21Z" fill="#7a1f3d"/></svg>`;
 const LEAF = `M2 12 L6 8.5 L8 11 L11 6.5 L13.5 10 L17 5.5 L18.5 9.5 L24 8 L21 12 L24 16 L18.5 14.5 L17 18.5 L13.5 14 L11 17.5 L8 13 L6 15.5Z`;
 const HOLLY = `<svg viewBox="0 0 52 30" aria-hidden="true">
   <g transform="translate(1 3) rotate(-12 12 12)"><path d="${LEAF}" fill="#1f7a45" stroke="#0f4d2a" stroke-width=".8"/><path d="M3 12 H22" stroke="#0f4d2a" stroke-width=".6"/></g>
@@ -949,7 +950,7 @@ function buildContent(d, data){
     switch (b.type){
       case "draft": h += `<div class="draft-note">✎ ${b.text}</div>`; break;
       case "letter": { const sg = b.sign !== undefined ? b.sign : FIRMA; h += `<div class="letter">${b.text.replaceAll("{RHEART}", RHEART).replaceAll("{WHEART}", WHEART)}${sg ? `<div class="sign">${sg}</div>` : ""}</div>`; break; }
-      case "photo": h += `<div class="polaroid">${b.src ? `<img src="${b.src}" alt="">` : `<div class="ph">📷 Tu foto aquí</div>`}${b.caption ? `<div class="cap2">${b.caption}</div>` : ""}</div>`; break;
+      case "photo": h += `<div class="polaroid">${b.src ? `<img src="${b.src}" alt="">` : `<div class="ph">📷 Tu foto aquí</div>`}${b.caption ? `<div class="cap2">${b.caption.replaceAll("{VHEART}", VHEART)}</div>` : ""}</div>`; break;
       case "song": h += `<div class="song">${b.kicker ? `<div class="skicker">♪ ${b.kicker}</div>` : ""}${b.spotify ? `<iframe src="https://open.spotify.com/embed/track/${b.spotify}?theme=0" height="${b.big ? 352 : 152}" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>` : b.youtube ? `<iframe src="https://www.youtube.com/embed/${b.youtube}" height="220" allowfullscreen loading="lazy"></iframe>` : `<div class="ph">🎵 Aquí va la canción que elijas (Spotify o YouTube)</div>`}${b.note ? `<div class="note">${b.note}</div>` : ""}</div>`; break;
       case "coupon": h += couponHTML(b); break;
       case "collage": h += `<div class="collage"><div class="polaroid main"><span class="sticker">${WHEART}</span><img src="${b.src}" alt="">${b.caption ? `<div class="cap2">${b.caption}</div>` : ""}</div><div class="minis">${(b.srcs || []).map(s => `<div class="mini"><img src="${s}" alt=""></div>`).join("")}</div>${b.note ? `<div class="ccap">${b.note}</div>` : ""}</div>`; break;
