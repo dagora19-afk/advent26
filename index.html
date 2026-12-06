@@ -235,6 +235,10 @@ footer .scene{display:block;width:100%;max-width:560px;margin:6px auto 0;height:
 .polaroid{background:#fff;padding:12px 12px 16px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(-1.5deg);max-width:380px;margin:0 auto}
 .polaroid img,.polaroid .ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
 .polaroid .ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(135deg,#d7eadf,#f3d6da);color:#5a4450;font-size:.85rem}
+.polaroid{position:relative}
+.polaroid .ptree{position:absolute;width:10px;height:13px;opacity:.85;pointer-events:none}
+.polaroid .ptree svg{display:block;width:100%;height:100%}
+.polaroid .ptree.tl{top:-1px;left:1px}.polaroid .ptree.tr{top:-1px;right:1px}.polaroid .ptree.bl{bottom:3px;left:3px}.polaroid .ptree.br{bottom:3px;right:3px}
 .polaroid .cap2{font-family:var(--hand);color:var(--ink);font-size:1.35rem;text-align:center;margin-top:10px}
 .song{border-radius:14px;overflow:hidden;background:rgba(8,26,17,.55);border:1px solid rgba(255,255,255,.25)}
 .song iframe{display:block;width:100%;border:0}
@@ -586,6 +590,8 @@ const RHEART = `<svg class="rheart" viewBox="0 0 24 22" aria-label="corazón roj
    ========================================================= */
 const WHEART = `<svg class="wheart" viewBox="0 0 24 22" aria-label="corazón blanco"><path d="M12 21 C3 14.5 0 9.5 2.2 5.2 C4 1.8 8.6 1.2 12 5 C15.4 1.2 20 1.8 21.8 5.2 C24 9.5 21 14.5 12 21Z" fill="#fff"/></svg>`;
 const VHEART = `<svg class="vheart" viewBox="0 0 24 22" aria-label="corazón vinotinto" style="display:inline-block;width:.85em;height:.85em;vertical-align:-.08em;margin:0 .06em"><path d="M12 21 C3 14.5 0 9.5 2.2 5.2 C4 1.8 8.6 1.2 12 5 C15.4 1.2 20 1.8 21.8 5.2 C24 9.5 21 14.5 12 21Z" fill="#7a1f3d"/></svg>`;
+const WOHEART = `<svg class="vheart" viewBox="0 0 24 22" aria-label="corazón blanco" style="display:inline-block;width:.85em;height:.85em;vertical-align:-.08em;margin:0 .06em"><path d="M12 20.2 C3.6 14.2 .9 9.6 2.9 5.6 C4.6 2.4 8.8 1.9 12 5.8 C15.2 1.9 19.4 2.4 21.1 5.6 C23.1 9.6 20.4 14.2 12 20.2Z" fill="#fff" stroke="#7a1f3d" stroke-width="1.6"/></svg>`;
+const MINITREE = `<svg viewBox="0 0 12 15"><path d="M6 .6 9.4 5.2H7.8L10.8 9.4H8.6L11.6 13.2H.4L3.4 9.4H1.2L4.2 5.2H2.6Z" fill="#2f7a52"/><rect x="5.1" y="13" width="1.8" height="2" fill="#7a4a2a"/><circle cx="6" cy="1" r=".9" fill="#d9b76b"/></svg>`;
 const LEAF = `M2 12 L6 8.5 L8 11 L11 6.5 L13.5 10 L17 5.5 L18.5 9.5 L24 8 L21 12 L24 16 L18.5 14.5 L17 18.5 L13.5 14 L11 17.5 L8 13 L6 15.5Z`;
 const HOLLY = `<svg viewBox="0 0 52 30" aria-hidden="true">
   <g transform="translate(1 3) rotate(-12 12 12)"><path d="${LEAF}" fill="#1f7a45" stroke="#0f4d2a" stroke-width=".8"/><path d="M3 12 H22" stroke="#0f4d2a" stroke-width=".6"/></g>
@@ -950,7 +956,7 @@ function buildContent(d, data){
     switch (b.type){
       case "draft": h += `<div class="draft-note">✎ ${b.text}</div>`; break;
       case "letter": { const sg = b.sign !== undefined ? b.sign : FIRMA; h += `<div class="letter">${b.text.replaceAll("{RHEART}", RHEART).replaceAll("{WHEART}", WHEART)}${sg ? `<div class="sign">${sg}</div>` : ""}</div>`; break; }
-      case "photo": h += `<div class="polaroid">${b.src ? `<img src="${b.src}" alt="">` : `<div class="ph">📷 Tu foto aquí</div>`}${b.caption ? `<div class="cap2">${b.caption.replaceAll("{VHEART}", VHEART)}</div>` : ""}</div>`; break;
+      case "photo": h += `<div class="polaroid">${b.src ? `<img src="${b.src}" alt="">` : `<div class="ph">📷 Tu foto aquí</div>`}${b.caption ? `<div class="cap2">${b.caption.replaceAll("{VHEART}", VHEART).replaceAll("{WOHEART}", WOHEART)}</div>` : ""}${b.trees ? ["tl","tr","bl","br"].map(c => `<span class="ptree ${c}">${MINITREE}</span>`).join("") : ""}</div>`; break;
       case "song": h += `<div class="song">${b.kicker ? `<div class="skicker">♪ ${b.kicker}</div>` : ""}${b.spotify ? `<iframe src="https://open.spotify.com/embed/track/${b.spotify}?theme=0" height="${b.big ? 352 : 152}" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>` : b.youtube ? `<iframe src="https://www.youtube.com/embed/${b.youtube}" height="220" allowfullscreen loading="lazy"></iframe>` : `<div class="ph">🎵 Aquí va la canción que elijas (Spotify o YouTube)</div>`}${b.note ? `<div class="note">${b.note}</div>` : ""}</div>`; break;
       case "coupon": h += couponHTML(b); break;
       case "collage": h += `<div class="collage"><div class="polaroid main"><span class="sticker">${WHEART}</span><img src="${b.src}" alt="">${b.caption ? `<div class="cap2">${b.caption}</div>` : ""}</div><div class="minis">${(b.srcs || []).map(s => `<div class="mini"><img src="${s}" alt=""></div>`).join("")}</div>${b.note ? `<div class="ccap">${b.note}</div>` : ""}</div>`; break;
