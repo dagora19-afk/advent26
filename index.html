@@ -323,6 +323,26 @@ footer .scene{display:block;width:100%;max-width:560px;margin:6px auto 0;height:
 .scratch .sreveal .ssub{margin-top:8px;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red2)}
 .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
 .scratch.done canvas{opacity:0;pointer-events:none}
+/* poema: página de poemario (crema + dorado miel) con estrofas a mano */
+.poem{position:relative;padding:40px 26px 28px;border-radius:6px;text-align:center;color:var(--ink);
+  background:radial-gradient(120% 70% at 50% 0%,#fffaf0,#fbf1dc 60%,#f4e4c2);
+  box-shadow:0 14px 30px rgba(0,0,0,.4), inset 0 0 0 10px #fbf1dc, inset 0 0 0 11px #c99a3c, inset 0 0 0 14px #fbf1dc, inset 0 0 0 15px rgba(201,154,60,.5)}
+.poem .corner{position:absolute;width:26px;height:26px;color:#c99a3c}
+.poem .corner.tl{top:18px;left:18px}.poem .corner.tr{top:18px;right:18px;transform:scaleX(-1)}
+.poem .corner.bl{bottom:18px;left:18px;transform:scaleY(-1)}.poem .corner.br{bottom:18px;right:18px;transform:scale(-1)}
+.poem .pkick{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#a8781f}
+.poem .ptitle{font-family:var(--serif);font-weight:600;font-size:2.5rem;letter-spacing:.22em;margin:6px 0 2px;padding-left:.22em;
+  background:linear-gradient(180deg,#d9a441,#9a6512);-webkit-background-clip:text;background-clip:text;color:transparent}
+.poem .honey{display:flex;justify-content:center;gap:3px;margin:10px 0 18px}
+.poem .honey i{width:12px;height:13px;background:#d9a441;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.85}
+.poem .honey i:nth-child(2){background:#f0c869;transform:translateY(5px)}
+.poem .stanza{font-family:var(--hand);font-size:1.5rem;line-height:1.3;margin:0 0 1em}
+.poem .stanza span{display:block}
+@media (max-width:420px){ .poem{padding:40px 22px 28px} .poem .stanza{font-size:1.3rem} }
+.poem .stanza:first-of-type span:first-child::first-letter{font-family:var(--serif);font-size:1.6em;color:#b07a1a;font-weight:600}
+.poem .pdiv{color:#c99a3c;font-size:.8rem;letter-spacing:.6em;margin:-.3em 0 .7em;padding-left:.6em}
+.poem .psign{margin-top:14px;font-family:var(--script);font-size:2.1rem;color:var(--red2);line-height:1}
+.poem .psign small{display:block;font-family:var(--hand);font-size:1.05rem;color:var(--ink);margin-bottom:2px}
 /* tema vinotinto: panel y regalo */
 .panel.theme-wine{background:linear-gradient(175deg,#7a1f3d,#4e1026 55%,#3a0b1c);
   box-shadow:0 30px 90px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 0 0 7px rgba(58,11,28,.6), inset 0 0 0 8px rgba(217,183,107,.5)}
@@ -933,6 +953,11 @@ function buildContent(d, data){
       case "song": h += `<div class="song">${b.kicker ? `<div class="skicker">♪ ${b.kicker}</div>` : ""}${b.spotify ? `<iframe src="https://open.spotify.com/embed/track/${b.spotify}?theme=0" height="${b.big ? 352 : 152}" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>` : b.youtube ? `<iframe src="https://www.youtube.com/embed/${b.youtube}" height="220" allowfullscreen loading="lazy"></iframe>` : `<div class="ph">🎵 Aquí va la canción que elijas (Spotify o YouTube)</div>`}${b.note ? `<div class="note">${b.note}</div>` : ""}</div>`; break;
       case "coupon": h += couponHTML(b); break;
       case "collage": h += `<div class="collage"><div class="polaroid main"><span class="sticker">${WHEART}</span><img src="${b.src}" alt="">${b.caption ? `<div class="cap2">${b.caption}</div>` : ""}</div><div class="minis">${(b.srcs || []).map(s => `<div class="mini"><img src="${s}" alt=""></div>`).join("")}</div>${b.note ? `<div class="ccap">${b.note}</div>` : ""}</div>`; break;
+      case "poem": {
+        const corner = `<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 24V8a6 6 0 0 1 6-6h16"/><path d="M6 24V11a5 5 0 0 1 5-5h13" opacity=".5"/><circle cx="2" cy="2" r="1.6" fill="currentColor"/></svg>`;
+        h += `<div class="poem">${["tl","tr","bl","br"].map(c => `<span class="corner ${c}">${corner}</span>`).join("")}${b.kicker ? `<div class="pkick">${b.kicker}</div>` : ""}<div class="ptitle">${b.title}</div><div class="honey"><i></i><i></i><i></i></div>${b.stanzas.map((s, i) => `${i ? `<div class="pdiv">✦ ✦ ✦</div>` : ""}<div class="stanza">${s.map(l => `<span>${l}</span>`).join("")}</div>`).join("")}<div class="psign"><small>Con amor,</small>David</div></div>`;
+        break;
+      }
       case "riddle": h += `<div class="riddle"><div class="flagbar"><i></i><i></i><i></i></div><div class="rkick">${b.kicker || "Adivinanza"}</div><div class="rq">?</div><div class="rtext">${b.lines.map(l => l ? `<span>${l}</span>` : `<span class="gap"></span>`).join("")}</div>${b.foot ? `<div class="rfoot">${b.foot}</div>` : ""}</div>`; break;
       case "scratch": { const done = store.get("adv_scratch", {})[b.id]; h += `<div class="scratch ${done ? "done" : ""}" data-id="${b.id}">${b.hint ? `<div class="shint">${b.hint}</div>` : ""}<div class="sbox"><div class="sreveal"><div class="stxt">${b.text}</div>${b.sub ? `<div class="ssub">${b.sub}</div>` : ""}</div>${done ? "" : `<canvas></canvas>`}</div></div>`; break; }
       case "quiz": h += `<div class="quiz" data-id="${b.id}" data-q="${encodeURIComponent(JSON.stringify(b))}"></div>`; break;
