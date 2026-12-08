@@ -347,6 +347,42 @@ footer .scene{display:block;width:100%;max-width:560px;margin:6px auto 0;height:
 .poem .pdiv{color:#c99a3c;font-size:.8rem;letter-spacing:.6em;margin:-.3em 0 .7em;padding-left:.6em}
 .poem .psign{margin-top:14px;font-family:var(--script);font-size:2.1rem;color:var(--red2);line-height:1}
 .poem .psign small{display:block;font-family:var(--hand);font-size:1.05rem;color:var(--ink);margin-bottom:2px}
+/* función de cine + boleta */
+.cine{text-align:center}
+.cine .marquee{display:inline-block;position:relative;padding:9px 22px;margin-bottom:12px;border-radius:10px;background:linear-gradient(180deg,#3a0d12,#1e0609);box-shadow:0 0 0 2px var(--gold),0 8px 20px rgba(0,0,0,.4);font-family:var(--serif);font-weight:600;letter-spacing:.2em;font-size:.8rem;white-space:nowrap;color:var(--gold-soft);text-transform:uppercase}
+.cine .marquee .bulbs{position:absolute;inset:-6px;pointer-events:none;border-radius:13px;background:radial-gradient(circle,#ffe9a8 0 2.2px,transparent 3px) 0 0/14px 14px;-webkit-mask:linear-gradient(#000 0 0) top/100% 6px no-repeat,linear-gradient(#000 0 0) bottom/100% 6px no-repeat;mask:linear-gradient(#000 0 0) top/100% 6px no-repeat,linear-gradient(#000 0 0) bottom/100% 6px no-repeat;animation:bulbs 1.2s steps(2) infinite}
+@keyframes bulbs{50%{background-position:7px 0;filter:brightness(1.4)}}
+.cine .screen{position:relative;padding:14px 26px 16px;border-radius:16px;background:linear-gradient(180deg,#14080a,#0a0405);box-shadow:inset 0 0 0 2px rgba(217,183,107,.5),0 16px 30px rgba(0,0,0,.45)}
+.cine .screen video{position:relative;z-index:1;width:100%;display:block;border-radius:8px;background:#000;box-shadow:0 0 24px rgba(255,240,210,.18)}
+.cine .curtain{position:absolute;top:0;bottom:0;width:30px;z-index:2;background:repeating-linear-gradient(90deg,#8f1422 0 5px,#b81f2f 5px 9px,#6d0f19 9px 12px);box-shadow:inset 0 -10px 18px rgba(0,0,0,.45)}
+.cine .curtain.l{left:0;border-radius:16px 0 0 16px}.cine .curtain.r{right:0;border-radius:0 16px 16px 0}
+.cine .valance{position:absolute;left:0;right:0;top:0;height:12px;z-index:3;border-radius:16px 16px 0 0;background:repeating-radial-gradient(circle at 50% -4px,#b81f2f 0 9px,#7e1420 10px 12px) 0 0/22px 14px}
+.cine .lock{margin-top:12px;font-family:var(--hand);font-size:1.35rem;color:var(--gold-soft)}
+.cine .bar{height:5px;margin:8px auto 0;max-width:220px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}
+.cine .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff3c8);transition:width .3s}
+.cine.unlocked .lock,.cine.unlocked .bar{display:none}
+.cine .slot{margin:16px auto 0;height:8px;max-width:300px;border-radius:6px;background:#12060a;box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.12)}
+.cine .twrap{overflow:hidden;margin-top:-4px;padding:0 4px 18px}
+.cine:not(.unlocked) .twrap{display:none}
+.cine.printing .ticket{animation:print 2.2s cubic-bezier(.3,.7,.3,1) both}
+@keyframes print{0%{transform:translateY(-104%)}70%{transform:translateY(4%)}100%{transform:none}}
+.ticket{position:relative;display:flex;text-align:left;color:#3b1a12;border-radius:10px;background:linear-gradient(135deg,#fff8e6,#f6e3b4);box-shadow:0 14px 28px rgba(0,0,0,.4);
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket .tmain{flex:1;padding:16px 12px 14px 22px;border-right:2px dashed rgba(126,20,32,.35)}
+.ticket .tk{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--red2);font-weight:600}
+.ticket .tt{font-family:var(--serif);font-weight:700;font-size:1.55rem;line-height:1.05;margin:6px 0 5px;color:var(--red3)}
+.ticket .td{font-family:var(--hand);font-size:1.2rem;line-height:1.15;color:#5a3020}
+.ticket .tmeta{display:flex;gap:14px;white-space:nowrap;margin-top:10px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#7a5440}
+.ticket .tmeta b{display:block;font-size:.8rem;letter-spacing:.04em;color:#3b1a12}
+.ticket .tstub{width:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px 12px 4px}
+.ticket .admit{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-weight:700;letter-spacing:.18em;font-size:.9rem;color:var(--red2)}
+.ticket .code{width:54px;height:22px;background:repeating-linear-gradient(90deg,#3b1a12 0 2px,transparent 2px 3px,#3b1a12 3px 4px,transparent 4px 7px,#3b1a12 7px 10px,transparent 10px 11px)}
+.ticket .btn{font-size:.62rem;padding:7px 10px}
+.ticket .stamp{display:none;position:absolute;right:96px;top:50%;transform:translateY(-50%) rotate(-14deg);padding:6px 12px;border:3px double var(--red);border-radius:8px;color:var(--red);font-family:var(--serif);font-weight:700;letter-spacing:.14em;font-size:1rem;text-transform:uppercase;text-align:center;line-height:1.05;background:rgba(255,248,230,.6)}
+.ticket .stamp small{display:block;font-size:.62rem;letter-spacing:.1em}
+.ticket.redeemed .stamp{display:block}.ticket.redeemed .tstub .btn{display:none}.ticket.redeemed .tmain{opacity:.55}
+@media (max-width:380px){ .ticket .tt{font-size:1.35rem} .ticket .tstub{width:74px} .ticket .stamp{right:80px} }
 /* frasco de razones */
 .jarbox{text-align:center}
 .jarbox .jhint{font-family:var(--hand);font-size:1.4rem;color:var(--gold-soft);margin-bottom:8px}
@@ -991,6 +1027,7 @@ function buildContent(d, data){
         h += `<div class="poem">${["tl","tr","bl","br"].map(c => `<span class="corner ${c}">${corner}</span>`).join("")}${b.kicker ? `<div class="pkick">${b.kicker}</div>` : ""}<div class="ptitle">${b.title}</div><div class="honey"><i></i><i></i><i></i></div>${b.stanzas.map((s, i) => `${i ? `<div class="pdiv">✦ ✦ ✦</div>` : ""}<div class="stanza">${s.map(l => `<span>${l}</span>`).join("")}</div>`).join("")}<div class="psign"><small>Con amor,</small>${b.sign || "David"}</div></div>`;
         break;
       }
+      case "cine": h += cineHTML(b); break;
       case "jar": h += `<div class="jarbox" data-id="${b.id}" data-j="${encodeURIComponent(JSON.stringify(b))}"></div>`; break;
       case "riddle": h += `<div class="riddle"><div class="flagbar"><i></i><i></i><i></i></div><div class="rkick">${b.kicker || "Adivinanza"}</div><div class="rq">?</div><div class="rtext">${b.lines.map(l => l ? `<span>${l}</span>` : `<span class="gap"></span>`).join("")}</div>${b.foot ? `<div class="rfoot">${b.foot}</div>` : ""}</div>`; break;
       case "scratch": { const done = store.get("adv_scratch", {})[b.id]; h += `<div class="scratch ${done ? "done" : ""}" data-id="${b.id}">${b.hint ? `<div class="shint">${b.hint}</div>` : ""}<div class="sbox"><div class="sreveal"><div class="stxt">${b.text}</div>${b.sub ? `<div class="ssub">${b.sub}</div>` : ""}</div>${done ? "" : `<canvas></canvas>`}</div></div>`; break; }
@@ -1083,6 +1120,38 @@ function runScratch(el){
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
 }
 /* Frasco de razones: cada toque saca un papelito al azar, sin repetir; lo leído queda guardado */
+function cineHTML(b){
+  const st = store.get("adv_cine", {})[b.id] || {};
+  return `<div class="cine ${st.ok ? "unlocked" : ""}" data-id="${b.id}"><div class="marquee"><span class="bulbs"></span>${b.marquee || "★ Función especial ★"}</div>
+<div class="screen"><span class="valance"></span><span class="curtain l"></span><span class="curtain r"></span><video controls playsinline preload="metadata" ${b.poster ? `poster="${b.poster}"` : ""} src="${b.src}"></video></div>
+<div class="lock">${b.hint || "🎟️ Mira el video completo y recibe tu boleta"}</div><div class="bar"><i></i></div>
+<div class="slot"></div><div class="twrap"><div class="ticket ${st.red ? "redeemed" : ""}"><div class="tmain"><div class="tk">${b.kicker || "Boleta de cine"}</div><div class="tt">${b.title}</div><div class="td">${b.detail || ""}</div>
+<div class="tmeta"><span>Vence<b>${b.valid}</b></span><span>Sala<b>${b.room || "Nuestra"}</b></span><span>N°<b>${b.serial || "0001"}</b></span></div></div>
+<div class="tstub"><div class="admit">ADMITE 2</div><div class="code"></div><button class="btn">Canjear</button></div><div class="stamp">Canjeada<small>${st.red || ""}</small></div></div></div></div>`;
+}
+function runCine(el){
+  const id = el.dataset.id, v = el.querySelector("video"), bar = el.querySelector(".bar i");
+  const save = patch => { const all = store.get("adv_cine", {}); all[id] = Object.assign(all[id] || {}, patch); store.set("adv_cine", all); };
+  let musicWas = false;
+  v.addEventListener("play", () => { if (Music.on){ musicWas = true; Music.stop(); } });
+  const unlock = () => {
+    if (el.classList.contains("unlocked")) return;
+    save({ ok: 1 }); el.classList.add("unlocked", "printing");
+    setTimeout(() => { el.querySelector(".twrap").scrollIntoView({ behavior: "smooth", block: "center" }); }, 300);
+    setTimeout(() => { burst(el.querySelector(".ticket"), 30); Music.chime(); }, 1700);
+  };
+  v.addEventListener("timeupdate", () => {
+    if (!v.duration) return; bar.style.width = Math.min(100, v.currentTime / v.duration * 100) + "%";
+    if (v.currentTime >= v.duration - 0.4) unlock();
+  });
+  v.addEventListener("ended", () => { unlock(); if (musicWas){ musicWas = false; Music.start(); } });
+  const tk = el.querySelector(".ticket");
+  tk.querySelector(".btn").addEventListener("click", () => {
+    if (!confirm("¿Quieres canjear tu boleta ahora? 🎬")) return;
+    const dt = new Date().toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" });
+    save({ red: dt }); tk.querySelector(".stamp small").textContent = dt; tk.classList.add("redeemed"); burst(tk, 20); Music.chime();
+  });
+}
 function runJar(el){
   const J = JSON.parse(decodeURIComponent(el.dataset.j)), n = J.reasons.length;
   const colors = ["#fffaf0","#f3d6da","#d7eadf","#f3e3b3","#cfdcf5","#f6c9cf"];
@@ -1121,6 +1190,7 @@ function runJar(el){
 function wireContent(root){
   wireCoupons(root);
   root.querySelectorAll(".jarbox").forEach(runJar);
+  root.querySelectorAll(".cine").forEach(runCine);
   root.querySelectorAll(".scratch").forEach(runScratch);
   root.querySelectorAll(".quiz").forEach(runQuiz);
   root.querySelectorAll(".trivia").forEach(t => t.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
