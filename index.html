@@ -347,6 +347,32 @@ footer .scene{display:block;width:100%;max-width:560px;margin:6px auto 0;height:
 .poem .pdiv{color:#c99a3c;font-size:.8rem;letter-spacing:.6em;margin:-.3em 0 .7em;padding-left:.6em}
 .poem .psign{margin-top:14px;font-family:var(--script);font-size:2.1rem;color:var(--red2);line-height:1}
 .poem .psign small{display:block;font-family:var(--hand);font-size:1.05rem;color:var(--ink);margin-bottom:2px}
+/* frasco de razones */
+.jarbox{text-align:center}
+.jarbox .jhint{font-family:var(--hand);font-size:1.4rem;color:var(--gold-soft);margin-bottom:8px}
+.jar{position:relative;width:190px;height:250px;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jar .lid{position:absolute;top:0;left:50%;transform:translateX(-50%);width:128px;height:34px;border-radius:9px;z-index:3;
+  background:repeating-linear-gradient(45deg,#c42433 0 8px,#a51d2a 8px 16px);box-shadow:0 4px 8px rgba(0,0,0,.35), inset 0 -4px 0 rgba(0,0,0,.15)}
+.jar .lid::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-4px;height:8px;border-radius:4px;background:linear-gradient(90deg,#b8924a,#f3e3b3,#b8924a)}
+.jar .lid .bow{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:24px;line-height:1}
+.jar .neck{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:112px;height:16px;border:2px solid rgba(255,255,255,.55);border-top:0;border-bottom:0;background:rgba(255,255,255,.08);z-index:2}
+.jar .glass{position:absolute;top:48px;left:0;right:0;bottom:0;border-radius:34px 34px 44px 44px;border:2px solid rgba(255,255,255,.6);overflow:hidden;
+  background:linear-gradient(100deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 40%,rgba(255,255,255,.12));box-shadow:inset 0 -10px 30px rgba(255,255,255,.08), 0 16px 30px rgba(0,0,0,.35)}
+.jar .glass::before{content:"";position:absolute;top:14px;left:16px;width:14px;height:120px;border-radius:10px;background:rgba(255,255,255,.35);filter:blur(1px);z-index:2}
+.jar .label{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-3deg);z-index:2;background:#fffaf0;color:var(--red2);padding:6px 12px;border-radius:4px;font-family:var(--hand);font-size:1.15rem;box-shadow:0 3px 8px rgba(0,0,0,.25);white-space:nowrap}
+.jar .note{position:absolute;width:30px;height:18px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .5s,opacity .5s}
+.jar .note::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,rgba(0,0,0,.12) 50%,transparent 52%)}
+.jar .note.gone{opacity:0;transform:translateY(-160px) rotate(40deg) !important}
+.jar.shake{animation:wiggle .6s ease}
+.jarbox .jcount{margin-top:12px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#cfe8d8}
+.jnote{max-width:330px;margin:16px auto 0;padding:22px 20px 18px;border-radius:4px;background:#fffaf0;color:var(--ink);box-shadow:0 12px 24px rgba(0,0,0,.35);
+  transform-origin:top center;animation:unfold .7s cubic-bezier(.2,.9,.3,1.2);background-image:repeating-linear-gradient(transparent 0 27px,rgba(196,36,51,.12) 27px 28px)}
+.jnote .jk{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:#a8781f;margin-bottom:6px}
+.jnote .jt{font-family:var(--hand);font-size:1.6rem;line-height:1.25;color:var(--red2)}
+.jnote.final .jt{font-size:1.75rem}
+.jnote .jsign{margin-top:12px;font-family:var(--script);font-size:1.9rem;color:var(--red2);line-height:1}
+@keyframes unfold{0%{transform:perspective(600px) rotateX(-90deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.jarbox .again{margin-top:12px;font-size:.66rem;padding:8px 14px}
 /* tema vinotinto: panel y regalo */
 .panel.theme-wine{background:linear-gradient(175deg,#7a1f3d,#4e1026 55%,#3a0b1c);
   box-shadow:0 30px 90px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 0 0 7px rgba(58,11,28,.6), inset 0 0 0 8px rgba(217,183,107,.5)}
@@ -965,6 +991,7 @@ function buildContent(d, data){
         h += `<div class="poem">${["tl","tr","bl","br"].map(c => `<span class="corner ${c}">${corner}</span>`).join("")}${b.kicker ? `<div class="pkick">${b.kicker}</div>` : ""}<div class="ptitle">${b.title}</div><div class="honey"><i></i><i></i><i></i></div>${b.stanzas.map((s, i) => `${i ? `<div class="pdiv">✦ ✦ ✦</div>` : ""}<div class="stanza">${s.map(l => `<span>${l}</span>`).join("")}</div>`).join("")}<div class="psign"><small>Con amor,</small>${b.sign || "David"}</div></div>`;
         break;
       }
+      case "jar": h += `<div class="jarbox" data-id="${b.id}" data-j="${encodeURIComponent(JSON.stringify(b))}"></div>`; break;
       case "riddle": h += `<div class="riddle"><div class="flagbar"><i></i><i></i><i></i></div><div class="rkick">${b.kicker || "Adivinanza"}</div><div class="rq">?</div><div class="rtext">${b.lines.map(l => l ? `<span>${l}</span>` : `<span class="gap"></span>`).join("")}</div>${b.foot ? `<div class="rfoot">${b.foot}</div>` : ""}</div>`; break;
       case "scratch": { const done = store.get("adv_scratch", {})[b.id]; h += `<div class="scratch ${done ? "done" : ""}" data-id="${b.id}">${b.hint ? `<div class="shint">${b.hint}</div>` : ""}<div class="sbox"><div class="sreveal"><div class="stxt">${b.text}</div>${b.sub ? `<div class="ssub">${b.sub}</div>` : ""}</div>${done ? "" : `<canvas></canvas>`}</div></div>`; break; }
       case "quiz": h += `<div class="quiz" data-id="${b.id}" data-q="${encodeURIComponent(JSON.stringify(b))}"></div>`; break;
@@ -1055,8 +1082,45 @@ function runScratch(el){
   const up = () => { if (drawing){ drawing = false; check(); } };
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
 }
+/* Frasco de razones: cada toque saca un papelito al azar, sin repetir; lo leído queda guardado */
+function runJar(el){
+  const J = JSON.parse(decodeURIComponent(el.dataset.j)), n = J.reasons.length;
+  const colors = ["#fffaf0","#f3d6da","#d7eadf","#f3e3b3","#cfdcf5","#f6c9cf"];
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const notes = J.reasons.map((_, i) => {
+    const row = Math.floor(i / 4), col = i % 4;
+    return `<span class="note" data-i="${i}" style="left:${14 + col * 38 + rnd() * 10}px;bottom:${10 + row * 15 + rnd() * 6}px;transform:rotate(${(rnd() * 70 - 35).toFixed(0)}deg);background:${colors[i % colors.length]}"></span>`;
+  }).join("");
+  const read = () => store.get("adv_jar", {})[J.id] || [];
+  el.innerHTML = `<div class="jhint">${J.hint || "Toca el frasco ✨"}</div><div class="jar"><div class="lid"><span class="bow">🎀</span></div><div class="neck"></div><div class="glass">${notes}<span class="label">${J.label || "Razones"}</span></div></div><div class="jcount"></div><div class="jout"></div>`;
+  const jar = el.querySelector(".jar"), out = el.querySelector(".jout"), cnt = el.querySelector(".jcount");
+  const sync = () => {
+    const r = read();
+    r.forEach(i => el.querySelector(`.note[data-i="${i}"]`)?.classList.add("gone"));
+    const left = n - r.length;
+    cnt.textContent = left ? `Quedan ${left} papelito${left === 1 ? "" : "s"}` : "El frasco está vacío… o eso parece";
+  };
+  const showFinal = () => {
+    out.innerHTML = `<div class="jnote final"><div class="jk">La última razón</div><div class="jt">${J.final}</div>${J.sign ? `<div class="jsign">${J.sign}</div>` : ""}</div><button class="btn again">Volver a leerlas</button>`;
+    out.querySelector(".again").onclick = () => { const all = store.get("adv_jar", {}); delete all[J.id]; store.set("adv_jar", all); el.querySelectorAll(".note").forEach(x => x.classList.remove("gone")); out.innerHTML = ""; sync(); };
+  };
+  jar.addEventListener("click", () => {
+    const r = read(); if (r.length >= n){ showFinal(); burst(el, 30); return; }
+    const pool = J.reasons.map((_, i) => i).filter(i => !r.includes(i)), pick = pool[Math.floor(Math.random() * pool.length)];
+    const all = store.get("adv_jar", {}); all[J.id] = [...r, pick]; store.set("adv_jar", all);
+    jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake"); Music.chime();
+    setTimeout(() => {
+      sync();
+      const k = all[J.id].length;
+      out.innerHTML = `<div class="jnote"><div class="jk">Razón ${k} de ${n}</div><div class="jt">${J.reasons[pick]}</div></div>`;
+      if (k === n) setTimeout(() => { showFinal(); burst(el, 40); }, 2600);
+    }, 380);
+  });
+  sync(); if (read().length >= n) showFinal();
+}
 function wireContent(root){
   wireCoupons(root);
+  root.querySelectorAll(".jarbox").forEach(runJar);
   root.querySelectorAll(".scratch").forEach(runScratch);
   root.querySelectorAll(".quiz").forEach(runQuiz);
   root.querySelectorAll(".trivia").forEach(t => t.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
