@@ -383,6 +383,31 @@ footer .scene{display:block;width:100%;max-width:560px;margin:6px auto 0;height:
 .ticket .stamp small{display:block;font-size:.62rem;letter-spacing:.1em}
 .ticket.redeemed .stamp{display:block}.ticket.redeemed .tstub .btn{display:none}.ticket.redeemed .tmain{opacity:.55}
 @media (max-width:380px){ .ticket .tt{font-size:1.35rem} .ticket .tstub{width:74px} .ticket .stamp{right:80px} }
+/* carta con candado */
+.lockbox{text-align:center}
+.lockbox .env{position:relative;margin:26px auto 0;max-width:330px;padding:58px 22px 22px;border-radius:14px;background:linear-gradient(160deg,#8e1a28,#5e0d17);box-shadow:0 18px 34px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.18);overflow:visible}
+.lockbox .env::before{content:"";position:absolute;inset:0 0 auto 0;height:70px;border-radius:14px 14px 0 0;background:linear-gradient(160deg,#a32032,#741221);clip-path:polygon(0 0,100% 0,50% 100%)}
+.lockbox .padlock{position:absolute;left:50%;top:-30px;width:64px;height:78px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.lockbox .padlock .shackle{transform-origin:46px 30px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.lockbox.open .padlock .shackle{transform:translateY(-8px) rotate(28deg)}
+.lockbox .padlock.shake{animation:lshake .5s}
+@keyframes lshake{20%,60%{transform:translateX(calc(-50% - 7px)) rotate(-6deg)}40%,80%{transform:translateX(calc(-50% + 7px)) rotate(6deg)}}
+.lockbox .lk{position:relative;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft)}
+.lockbox .lq{position:relative;font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.15;color:#fff;margin:10px 0 16px}
+.lockbox .lrow{display:flex;gap:8px}
+.lockbox input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid rgba(243,227,179,.55);background:rgba(255,248,230,.95);color:var(--ink);font:600 1.05rem var(--sans,inherit);text-align:center;letter-spacing:.08em;outline:none}
+.lockbox input:focus{box-shadow:0 0 0 3px rgba(217,183,107,.45)}
+.lockbox .lrow .btn{padding:0 16px}
+.lockbox .lhint{min-height:1.2em;margin-top:12px;font-family:var(--hand);font-size:1.3rem;line-height:1.2;color:var(--gold-soft)}
+.lockbox .lhint.pop{animation:hpop .5s}
+@keyframes hpop{from{opacity:0;transform:translateY(6px)}}
+.lockbox .lbody{display:none;text-align:left}
+.lockbox.open .env{animation:envgo .8s .5s ease-in forwards}
+@keyframes envgo{to{opacity:0;transform:translateY(30px) scale(.92)}}
+.lockbox.opened .env{display:none}
+.lockbox.opened .lbody{display:block;animation:lrise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lrise{from{opacity:0;transform:translateY(40px)}}
+.lockbox .lopen{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-soft);text-align:center;margin-bottom:12px}
 /* frasco de razones */
 .jarbox{text-align:center}
 .jarbox .jhint{font-family:var(--hand);font-size:1.4rem;color:var(--gold-soft);margin-bottom:8px}
@@ -1028,6 +1053,12 @@ function buildContent(d, data){
         break;
       }
       case "cine": h += cineHTML(b); break;
+      case "lock": {
+        const open = store.get("adv_lock", {})[b.id];
+        const inner = buildContent(d, { title: "", blocks: b.inner || [] }).replace(/^[\s\S]*?<\/h2>/, "");
+        h += `<div class="lockbox ${open ? "opened open" : ""}" data-id="${b.id}" data-l="${encodeURIComponent(JSON.stringify({ a: b.answers, h: b.hints }))}"><div class="env">${PADLOCK}<div class="lk">${b.kicker || "Carta secreta"}</div><div class="lq">${b.question}</div><div class="lrow"><input type="text" placeholder="${b.placeholder || "Tu respuesta…"}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Abrir</button></div><div class="lhint">${b.hint0 || ""}</div></div><div class="lbody"><div class="lopen">🔓 ${b.opened || "Abierta con la clave secreta"}</div>${inner}</div></div>`;
+        break;
+      }
       case "jar": h += `<div class="jarbox" data-id="${b.id}" data-j="${encodeURIComponent(JSON.stringify(b))}"></div>`; break;
       case "riddle": h += `<div class="riddle"><div class="flagbar"><i></i><i></i><i></i></div><div class="rkick">${b.kicker || "Adivinanza"}</div><div class="rq">?</div><div class="rtext">${b.lines.map(l => l ? `<span>${l}</span>` : `<span class="gap"></span>`).join("")}</div>${b.foot ? `<div class="rfoot">${b.foot}</div>` : ""}</div>`; break;
       case "scratch": { const done = store.get("adv_scratch", {})[b.id]; h += `<div class="scratch ${done ? "done" : ""}" data-id="${b.id}">${b.hint ? `<div class="shint">${b.hint}</div>` : ""}<div class="sbox"><div class="sreveal"><div class="stxt">${b.text}</div>${b.sub ? `<div class="ssub">${b.sub}</div>` : ""}</div>${done ? "" : `<canvas></canvas>`}</div></div>`; break; }
@@ -1152,6 +1183,27 @@ function runCine(el){
     save({ red: dt }); tk.querySelector(".stamp small").textContent = dt; tk.classList.add("redeemed"); burst(tk, 20); Music.chime();
   });
 }
+const PADLOCK = `<svg class="padlock" viewBox="0 0 64 78"><g class="shackle"><path d="M16 34V22a16 16 0 0 1 32 0v12" fill="none" stroke="#d9b76b" stroke-width="7" stroke-linecap="round"/><path d="M16 34V22a16 16 0 0 1 32 0v12" fill="none" stroke="#fff3c8" stroke-width="2" stroke-linecap="round" opacity=".6"/></g><rect x="4" y="32" width="56" height="44" rx="10" fill="#d9b76b"/><rect x="4" y="32" width="56" height="44" rx="10" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c8" stop-opacity=".7"/><stop offset=".5" stop-color="#d9b76b" stop-opacity="0"/><stop offset="1" stop-color="#8a6a25" stop-opacity=".6"/></linearGradient></defs><path d="M32 46c-3-4-10-2-8 4 1 3 5 6 8 8 3-2 7-5 8-8 2-6-5-8-8-4z" fill="#a51d2a"/></svg>`;
+function runLock(el){
+  if (el.classList.contains("opened")) return;
+  const L = JSON.parse(decodeURIComponent(el.dataset.l)), inp = el.querySelector("input"), hint = el.querySelector(".lhint"), pad = el.querySelector(".padlock");
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zñ]/g, "");
+  let fails = 0;
+  const tryIt = () => {
+    const v = norm(inp.value); if (!v) return;
+    if (L.a.some(a => v.includes(norm(a)))){
+      inp.blur(); el.classList.add("open"); Music.chime(); burst(pad, 26);
+      const all = store.get("adv_lock", {}); all[el.dataset.id] = 1; store.set("adv_lock", all);
+      setTimeout(() => { el.classList.add("opened"); burst(el, 30); el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 1350);
+    } else {
+      pad.classList.remove("shake"); void pad.offsetWidth; pad.classList.add("shake");
+      hint.textContent = L.h[Math.min(fails, L.h.length - 1)]; hint.classList.remove("pop"); void hint.offsetWidth; hint.classList.add("pop");
+      fails++; inp.select();
+    }
+  };
+  el.querySelector(".btn").addEventListener("click", tryIt);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") tryIt(); });
+}
 function runJar(el){
   const J = JSON.parse(decodeURIComponent(el.dataset.j)), n = J.reasons.length;
   const colors = ["#fffaf0","#f3d6da","#d7eadf","#f3e3b3","#cfdcf5","#f6c9cf"];
@@ -1191,6 +1243,7 @@ function wireContent(root){
   wireCoupons(root);
   root.querySelectorAll(".jarbox").forEach(runJar);
   root.querySelectorAll(".cine").forEach(runCine);
+  root.querySelectorAll(".lockbox").forEach(runLock);
   root.querySelectorAll(".scratch").forEach(runScratch);
   root.querySelectorAll(".quiz").forEach(runQuiz);
   root.querySelectorAll(".trivia").forEach(t => t.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
